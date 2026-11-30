@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generator: Adobe Illustrator 24.0.2, SVG Export Plug-In . SVG Version: 6.00 Build 0)  -->
+<svg version="1.1" id="Capa_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
+	 viewBox="0 0 792 612" style="enable-background:new 0 0 792 612;" xml:space="preserve">
+<style type="text/css">
+	.st0{fill:#FFFFFF;stroke:#000000;stroke-miterlimit:10;}
+	.st1{fill:none;}
+	.st2{font-family:'MyriadPro-Regular';}
+	.st3{font-size:12px;}
+	.st4{fill:none;stroke:#000000;stroke-miterlimit:10;}
+	.st5{fill:#B91732;stroke:#B91E18;stroke-miterlimit:10;}
+	.st6{fill:#FFFFFF;}
+	.st7{font-size:17.8173px;}
+	.st8{fill:#0B7433;stroke:#14A338;stroke-miterlimit:10;}
+	.st9{font-size:14px;}
+</style>
+<rect x="23.6" y="131" class="st0" width="168.2" height="108.1"/>
+<rect x="31.7" y="141.1" class="st1" width="152" height="87.8"/>
+<text id="LET1" transform="matrix(1 0 0 1 31.7026 149.644)" class="st2 st3"> 
+</text>
+<rect x="201" y="276.9" class="st0" width="168.2" height="108.1"/>
+<rect x="209.1" y="287.1" class="st1" width="152" height="87.8"/>
+<text id="LET2" transform="matrix(1 0 0 1 209.0675 295.5899)"><tspan x="0" y="0" class="st2 st3" >Lorem ipsum dolor sit amet, </tspan><tspan x="0" y="14.4" class="st2 st3">consectetuer adipiscing elit, </tspan><tspan x="0" y="28.8" class="st2 st3">sed diam nonummy nibh </tspan><tspan x="0" y="43.2" class="st2 st3">euismod tincidunt ut laoreet </tspan><tspan x="0" y="57.6" class="st2 st3">dolore magna aliquam erat </tspan></text>
+<rect x="393.5" y="131" class="st0" width="168.2" height="108.1"/>
+<rect x="401.6" y="141.1" class="st1" width="152" height="87.8"/>
+<text id="LET3" transform="matrix(1 0 0 1 401.6351 149.644)"><tspan x="0" y="0" class="st2 st3">Lorem ipsum dolor sit amet, </tspan><tspan x="0" y="14.4" class="st2 st3">consectetuer adipiscing elit, </tspan><tspan x="0" y="28.8" class="st2 st3">sed diam nonummy nibh </tspan><tspan x="0" y="43.2" class="st2 st3">euismod tincidunt ut laoreet </tspan><tspan x="0" y="57.6" class="st2 st3">dolore magna aliquam erat </tspan></text>
+<rect x="588.8" y="276.9" class="st0" width="168.2" height="108.1"/>
+<rect x="596.9" y="287.1" class="st1" width="152" height="87.8"/>
+<text id="LET4" transform="matrix(1 0 0 1 596.9053 295.5899)"><tspan x="0" y="0" class="st2 st3">Lorem ipsum dolor sit amet, </tspan><tspan x="0" y="14.4" class="st2 st3">consectetuer adipiscing elit, </tspan><tspan x="0" y="28.8" class="st2 st3">sed diam nonummy nibh </tspan><tspan x="0" y="43.2" class="st2 st3">euismod tincidunt ut laoreet </tspan><tspan x="0" y="57.6" class="st2 st3">dolore magna aliquam erat </tspan></text>
+<line class="st4" x1="104" y1="239.1" x2="104" y2="331"/>
+<line class="st4" x1="104" y1="331" x2="201" y2="331"/>
+<line class="st4" x1="369.2" y1="331" x2="588.8" y2="331"/>
+<line class="st4" x1="479" y1="239.1" x2="479" y2="331"/>
+<path class="st5" d="M188.9,385.4h-35.6c-2.2,0-4-1.8-4-4v-12.9c0-2.2,1.8-4,4-4h35.6c2.2,0,4,1.8,4,4v12.9
+	C192.9,383.6,191.1,385.4,188.9,385.4z"/>
+<text transform="matrix(1 0 0 1 154.5594 380.0703)" class="st6 st2 st7" id="OPT1">NOT</text>
+<path class="st8" d="M411.4,297.5h-30.7c-2.2,0-4-1.8-4-4v-12.9c0-2.2,1.8-4,4-4h30.7c2.2,0,4,1.8,4,4v12.9
+	C415.4,295.7,413.6,297.5,411.4,297.5z"/>
+<text transform="matrix(1 0 0 1 382.0905 292.2325)" class="st6 st2 st7" id="OPT2">YES</text>
+<path class="st5" d="M579.5,385.4H544c-2.2,0-4-1.8-4-4v-12.9c0-2.2,1.8-4,4-4h35.6c2.2,0,4,1.8,4,4v12.9
+	C583.6,383.6,581.8,385.4,579.5,385.4z"/>
+<text transform="matrix(1 0 0 1 545.2516 380.0703)" class="st6 st2 st7" id="OPT3">NOT</text>
+<path class="st8" d="M753,266.6h-30.7c-2.2,0-4-1.8-4-4v-12.9c0-2.2,1.8-4,4-4H753c2.2,0,4,1.8,4,4v12.9
+	C757,264.8,755.2,266.6,753,266.6z"/>
+<text transform="matrix(1 0 0 1 723.7192 261.2826)" class="st6 st2 st7" id="OPT4">YES</text>
+<path class="st8" d="M119.3,121.3H88.7c-2.2,0-4-1.8-4-4v-12.9c0-2.2,1.8-4,4-4h30.7c2.2,0,4,1.8,4,4v12.9
+	C123.3,119.5,121.6,121.3,119.3,121.3z"/>
+<text transform="matrix(1 0 0 1 90.0248 115.9861)" class="st6 st2 st9" id="OPT5">Start</text>
+</svg>

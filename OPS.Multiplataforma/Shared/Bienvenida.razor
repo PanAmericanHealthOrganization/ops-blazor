@@ -1,0 +1,39 @@
+﻿@inherits LayoutComponentBase
+@page "/"
+
+<div class="page">
+
+    <main>
+        <div class="d-flex justify-content-center align-items-center" style="height: 100vh;">
+            <div class="d-flex justify-content-center align-items-center" style="width: 500px; height: 500px;">
+                <div class="row TituloCentrado">
+
+                    <div class="col-12  align-items-center justify-content-center"><h1 class="translatable" data-translation-html-key="titulo_corto">Short Title</h1></div>
+                    <div class="col-12  align-items-center justify-content-center"><h4 class="translatable" data-translation-html-key="titulo_descripcion">Short description</h4></div>
+
+                    <div class="col-12 align-items-center justify-content-center">    <img src="_content/OPS.Multiplataforma/images/OPSLogo.png" class="baner" /></div>
+
+                    <div style="text-align: right;" class="col-4 ">
+                        <div class="custom-switch pl-0">
+                            <input class="custom-switch-input" id="example_01" type="checkbox">
+                            <label class="custom-switch-btn" for="example_01"></label>
+                        </div>
+                    </div>
+
+                    <div class="col-8">
+                        <div style="font-size: 13px; text-align: left;" class="translatable" data-translation-html-key="titulo_check">By clicking the check box you</div>
+                        <div style="font-size: 13px; text-align: left;" class="translatable" data-translation-html-key="titulo_terminos">agree to all <b>terms and conditions</b></div>
+                    </div>
+                    <br />
+                    <br />
+                    <div class="col-2"></div>
+                    <div class="col-8">
+                        <button class="boton-naranja translatable" id="Button_PRIN_Enter" disabled data-translation-html-key="button_enter">Enter</button>
+                    </div>
+                    <div class="col-2"></div>
+                </div>
+                @Body
+            </div>
+        </div>
+    </main>
+</div>

@@ -1,0 +1,64 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31611.283
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "OPS", "OPS Blazor\OPS.csproj", "{5CCA2CCF-5F4C-4475-9950-534436DE97AE}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "OPS Web", "OPS Web\OPS Web.csproj", "{34142DE9-1B5F-486B-8CB0-7A1D5814542A}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Libreria", "Libreria\Libreria.csproj", "{A1245AAC-B2E5-4A5A-A2E1-F533C696AD98}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "OPS.Multiplataforma", "OPS.Multiplataforma\OPS.Multiplataforma.csproj", "{CE8BC8AC-C7EE-4453-9706-7E6C02D25FF8}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Pruebas Unitarias", "Pruebas Unitarias\Pruebas Unitarias.csproj", "{0072E8A5-E29D-4516-8E69-F4FC17033969}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "OPS.Controladores", "OPS.Controladores\OPS.Controladores.csproj", "{95153113-0CF5-49CC-8336-334633AC0AAD}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{12B3726C-8045-416D-A912-8FB370E0CA35}"
+	ProjectSection(SolutionItems) = preProject
+		icono.png = icono.png
+	EndProjectSection
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{5CCA2CCF-5F4C-4475-9950-534436DE97AE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5CCA2CCF-5F4C-4475-9950-534436DE97AE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5CCA2CCF-5F4C-4475-9950-534436DE97AE}.Debug|Any CPU.Deploy.0 = Debug|Any CPU
+		{5CCA2CCF-5F4C-4475-9950-534436DE97AE}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5CCA2CCF-5F4C-4475-9950-534436DE97AE}.Release|Any CPU.Build.0 = Release|Any CPU
+		{5CCA2CCF-5F4C-4475-9950-534436DE97AE}.Release|Any CPU.Deploy.0 = Release|Any CPU
+		{34142DE9-1B5F-486B-8CB0-7A1D5814542A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{34142DE9-1B5F-486B-8CB0-7A1D5814542A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{34142DE9-1B5F-486B-8CB0-7A1D5814542A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{34142DE9-1B5F-486B-8CB0-7A1D5814542A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A1245AAC-B2E5-4A5A-A2E1-F533C696AD98}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A1245AAC-B2E5-4A5A-A2E1-F533C696AD98}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A1245AAC-B2E5-4A5A-A2E1-F533C696AD98}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A1245AAC-B2E5-4A5A-A2E1-F533C696AD98}.Release|Any CPU.Build.0 = Release|Any CPU
+		{CE8BC8AC-C7EE-4453-9706-7E6C02D25FF8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{CE8BC8AC-C7EE-4453-9706-7E6C02D25FF8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{CE8BC8AC-C7EE-4453-9706-7E6C02D25FF8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{CE8BC8AC-C7EE-4453-9706-7E6C02D25FF8}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0072E8A5-E29D-4516-8E69-F4FC17033969}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0072E8A5-E29D-4516-8E69-F4FC17033969}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0072E8A5-E29D-4516-8E69-F4FC17033969}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0072E8A5-E29D-4516-8E69-F4FC17033969}.Release|Any CPU.Build.0 = Release|Any CPU
+		{95153113-0CF5-49CC-8336-334633AC0AAD}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{95153113-0CF5-49CC-8336-334633AC0AAD}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{95153113-0CF5-49CC-8336-334633AC0AAD}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{95153113-0CF5-49CC-8336-334633AC0AAD}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {61F7FB11-1E47-470C-91E2-47F8143E1572}
+	EndGlobalSection
+	GlobalSection(MonoDevelopProperties) = preSolution
+		version = 1
+	EndGlobalSection
+EndGlobal

@@ -1,0 +1,127 @@
+﻿@page "/"
+@using Microsoft.AspNetCore.Components.Web;
+@using Microsoft.AspNetCore.Components;
+@using Microsoft.AspNetCore.Http;
+@inject NavigationManager NavigationManager
+
+@namespace OPS_Web.Pages
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@{
+    string currentUrl = "";
+}
+
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="initial-scale=1.0, user-scalable=no">
+    <base href="~/" />
+    <link href="OPS Web.styles.css" rel="stylesheet" />
+    <link rel="icon" type="image/png" href="_content/OPS.Multiplataforma/favicon.png" />
+    <link rel="stylesheet" href="_content/OPS.Multiplataforma/css/bootstrap/bootstrap.min.css" />
+    <link rel="stylesheet" href="_content/OPS.Multiplataforma/css/app.css" />
+
+    <link rel="stylesheet" href="_content/OPS.Multiplataforma/css/bootstrap/toogle/component-custom-switch.css" />
+    <link href="_content/OPS.Multiplataforma/css/open-iconic/font/css/open-iconic-bootstrap.min.css" rel="stylesheet">
+    <component type="typeof(HeadOutlet)" render-mode="ServerPrerendered" />
+    @{
+        currentUrl = NavigationManager.Uri.ToLower();
+        if (currentUrl.Contains("graficaalgoritmo"))
+        {
+
+            <link rel="stylesheet" href="_content/OPS.Multiplataforma/css/reset.css" type="text/css" media="screen" />
+            <link rel="stylesheet" href="_content/OPS.Multiplataforma/css/ap-image-zoom.css" type="text/css" media="screen" />
+        }
+    }
+</head>
+<body class="fondo">
+
+    <div class="overlay" id="PanelCargando" style="visibility: hidden;">
+        <div class="loader"></div>
+    </div>
+    @*    <div class="loading-text">Cargando...</div>
+    *@
+    <div id="ModalEspecial" style="visibility:hidden;">
+        <button type="button" class="close-button" id="Button_BACK_Cerrar">X</button>
+        <div class="alert_box" style="max-height: 100%; ">
+            <div class="icon">
+                <div style="display: flex;align-items: center;justify-content: center;height: 50px;">
+                    <i class="fas fa-exclamation" style="font-size: 30px;" id="ModalEspecialTitulo">i</i>
+                </div>
+            </div>
+
+            <p id="ModalEspecialTexto" style="overflow-y: auto; width: calc(100% - 1px);">
+            </p>
+        </div>
+        <div class="fondoModal">
+        </div>
+    </div>
+
+
+    <div id="ModalIdiomas" style="visibility:hidden;">
+        <button type="button" class="close-button" id="Button_IDIO_Cerrar">X</button>
+        <div class="alert_box" style="max-height: 100%;">
+            <p id="ModalEspecialTexto" style="overflow-y: auto; width: calc(100% - 1px);">
+                <div class="language-selection">
+                    <label>
+                        <input type="radio" name="language" value="en" id="Radio_IDIO_English" class="big-radio">
+                        <img src="/_content/OPS.Multiplataforma/images/English.png" alt="Inglés">
+                    </label>
+                    <label>
+                        <input type="radio" name="language" value="es" id="Radio_IDIO_Spanish" class="big-radio">
+                        <img src="/_content/OPS.Multiplataforma/images/Spanish.png" alt="Español">
+                    </label>
+                    <label>
+                        <input type="radio" name="language" value="pt" id="Radio_IDIO_Portuguese" class="big-radio">
+                        <img src="/_content/OPS.Multiplataforma/images/Portuguese.png" alt="Portugués">
+                    </label>
+                </div>
+            </p>
+        </div>
+        <div class="fondoModal">
+        </div>
+    </div>
+
+    <component type="typeof(App)" render-mode="ServerPrerendered" />
+
+    <div id="blazor-error-ui">
+        <environment include="Staging,Production">
+            An error has occurred. This application may no longer respond until reloaded.
+        </environment>
+        <environment include="Development">
+            An unhandled exception has occurred. See browser dev tools for details.
+        </environment>
+        <a href="" class="reload">Reload</a>
+        <a class="dismiss">🗙</a>
+    </div>
+
+
+
+    @*
+    <script src="_framework/blazor.server.js"></script>*@
+    @{
+        currentUrl = NavigationManager.Uri.ToLower();
+        if (!currentUrl.Contains("graficaalgoritmo"))
+        {
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.58.1/mode/sql/sql.min.js"></script>
+            <script src="_content/OPS.Multiplataforma/js/jquery-3.6.4.js"></script>
+            <script src="_content/OPS.Multiplataforma/js/Algoritmo.js"></script>
+            <script src="_content/OPS.Multiplataforma/js/Idioma.js"></script>
+            <script src="_content/OPS.Multiplataforma/js/Principal.js"></script>
+        }
+
+        if (currentUrl.Contains("graficaalgoritmo"))
+        {
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.58.1/mode/sql/sql.min.js"></script>
+            <script src="_content/OPS.Multiplataforma/js/1.11.3/jquery.min.js"></script>
+            <script src="_content/OPS.Multiplataforma/js/Algoritmo.js"></script>
+            <script src="_content/OPS.Multiplataforma/js/Idioma.js"></script>
+            <script src="_content/OPS.Multiplataforma/js/Principal.js"></script>
+            <script src="_content/OPS.Multiplataforma/js/jquery.mousewheel.min.js"></script>
+            <script src="_content/OPS.Multiplataforma/js/hammer.min.js"></script>
+            <script src="_content/OPS.Multiplataforma/js/ap-image-zoom.js"></script>
+        }
+    }
+</body>
+</html>

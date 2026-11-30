@@ -1,0 +1,100 @@
+﻿@page "/"
+@* _Imports.razor *@
+@using Libreria.Clases;
+@using Microsoft.JSInterop
+@using System.Threading.Tasks
+@using Microsoft.Extensions.FileProviders;
+@using Microsoft.Maui;
+@using Microsoft.AspNetCore.Components.WebView.Maui;
+@using Microsoft.Extensions.DependencyInjection;
+@using Microsoft.Maui.Controls.Hosting;
+@using Microsoft.Maui.Controls.PlatformConfiguration;
+@using System.Resources;
+@using System.Reflection;
+@using System.Text;
+
+
+<OPS.Multiplataforma.Shared.Bienvenida></OPS.Multiplataforma.Shared.Bienvenida>
+
+
+
+@code {
+
+    public static async Task metodoInterno()
+    {
+        await Task.Delay(1000);
+        Console.WriteLine("Método C# ejecutado desde JavaScript/jQuery");
+    }
+
+    [Inject]
+    public static NavigationManager NavigationManager { get; set; }
+
+    [Inject]
+    public static IJSRuntime JSRuntime { get; set; }
+
+
+    [JSInvokable]
+    public async static Task<byte[]> ObtenerBaseDatos()
+    {
+        await Task.Delay(1000);
+        byte[] fileBytes = GetHtmlWithJavaScriptAsync();
+        return fileBytes;
+    }
+
+    public static byte[] GetHtmlWithJavaScriptAsync()
+    {
+        byte[] fileBytes;
+        fileBytes = FileHelper.ReadFileAsBytes("ops.json");
+        return fileBytes;
+    }
+
+    public static byte[] GetIdiomaArchivo()
+    {
+        byte[] fileBytes;
+        fileBytes = FileHelper.ReadFileAsBytes("idioma.json");
+        return fileBytes;
+    }
+
+    [JSInvokable]
+    public async static Task<List<Algoritmo>> ObtenerBaseDatosLocalJSON()
+    {
+        await Task.Delay(1000);
+        List<Algoritmo> fileBytes = FileHelper.LeerArchivoJson(GetHtmlWithJavaScriptAsync());
+        return fileBytes;
+    }
+
+    [JSInvokable]
+    public static List<Idioma> ObtenerIdiomaJSON()
+    {
+        List<Idioma> fileBytes = FileHelper.LeerArchivoIdiomaJson(GetIdiomaArchivo());
+        return fileBytes;
+    }
+
+    [JSInvokable]
+    public static bool GuardarIdiomaJSON(string idioma)
+    {
+        bool respuesta = FileHelper.GuardarIdioma(idioma);
+        return respuesta;
+    }
+
+    public static byte[] ReadBytesFromStreamReader(StreamReader reader)
+    {
+        using (MemoryStream memoryStream = new MemoryStream())
+        {
+            reader.BaseStream.CopyTo(memoryStream);
+            return memoryStream.ToArray();
+        }
+    }
+
+}
+@*
+    var assembly = Assembly.GetExecutingAssembly();
+var stream = assembly.GetManifestResourceStream($"OPS.wwwroot.dist.database1.sqlite");
+
+using (StreamReader reader = new StreamReader(stream, Encoding.UTF8))
+{
+    fileBytes = ReadBytesFromStreamReader(reader);
+    return fileBytes;
+    //return await reader.ReadToEndAsync();
+}
+*@

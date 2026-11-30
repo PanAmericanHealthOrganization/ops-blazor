@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="es" style="overflow-x : hidden !important; max-width : 100vw;">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <title>OPS</title>
+    <base href="/" />
+
+    <link rel="icon" type="image/png" href="_content/OPS.Multiplataforma/favicon.png" />
+    <link rel="stylesheet" href="_content/OPS.Multiplataforma/css/bootstrap/bootstrap.min.css" />
+    <link rel="stylesheet" href="_content/OPS.Multiplataforma/css/app.css" />
+    <link rel="stylesheet" href="_content/OPS.Multiplataforma/css/bootstrap/toogle/component-custom-switch.css" />
+
+    <link rel="stylesheet" href="_content/OPS.Multiplataforma/css/reset.css" type="text/css" media="screen" />
+    <link rel="stylesheet" href="_content/OPS.Multiplataforma/css/ap-image-zoom.css" type="text/css" media="screen" />
+    <link href="OPS Blazor.styles.css" rel="stylesheet" />
+</head>
+
+<body class="fondo" style=" margin: 0px !important; padding: 0px !important; overflow-x: hidden !important;">
+    <!--border: 1px solid yellow;-->
+    <div class="overlay" id="PanelCargando" style="visibility: hidden;">
+        <div class="loader"></div>
+    </div>
+    <!--<div class="loading-text">Cargando...</div>-->
+    <div id="ModalEspecial" style="visibility:hidden;">
+        <button type="button" class="close-button" id="Button_BACK_Cerrar">X</button>
+        <div class="alert_box" style="max-height: 100%; ">
+            <div class="icon">
+                <div style="display: flex;align-items: center;justify-content: center;height: 50px;">
+                    <i class="fas fa-exclamation" style="font-size: 30px;" id="ModalEspecialTitulo">i</i>
+                </div>
+            </div>
+
+            <p id="ModalEspecialTexto" style="overflow-y: auto; width: calc(100% - 1px);">
+            </p>
+        </div>
+        <div class="fondoModal">
+        </div>
+    </div>
+
+    <div id="ModalIdiomas" style="visibility:hidden;">
+        <button type="button" class="close-button" id="Button_IDIO_Cerrar">X</button>
+        <div class="alert_box" style="max-height: 100%;">
+            <p id="ModalEspecialTexto" style="overflow-y: auto; width: calc(100% - 1px);">
+                <div class="language-selection">
+                    <label>
+                        <input type="radio" name="language" value="en" id="Radio_IDIO_English" class="big-radio">
+                        <img src="/_content/OPS.Multiplataforma/images/English.png" alt="Inglés">
+                    </label>
+                    <label>
+                        <input type="radio" name="language" value="es" id="Radio_IDIO_Spanish" class="big-radio">
+                        <img src="/_content/OPS.Multiplataforma/images/Spanish.png" alt="Español">
+                    </label>
+                    <label>
+                        <input type="radio" name="language" value="pt" id="Radio_IDIO_Portuguese" class="big-radio">
+                        <img src="/_content/OPS.Multiplataforma/images/Portuguese.png" alt="Portugués">
+                    </label>
+                </div>
+            </p>
+        </div>
+        <div class="fondoModal">
+        </div>
+    </div>
+    <!--<div lang="fr">
+        <h1>Bienvenue!</h1>
+        <p>Voici quelques informations en français.</p>
+    </div>
+
+    <div lang="de">
+        <h1>Willkommen!</h1>
+        <p>Hier sind einige Informationen auf Deutsch.</p>
+    </div>-->
+
+
+    <div class="status-bar-safe-area"></div>
+
+    <div id="app" style=" margin-left: -28px; margin-right:-28px; margin-top: -22px;">Cargando...</div>
+
+    <div id="blazor-error-ui">
+        An unhandled error has occurred.
+        <a href="" class="reload">Reload</a>
+        <a class="dismiss">🗙</a>
+    </div>
+
+
+    <!--<script>
+
+        setTimeout(() => {
+
+            //alert("O");
+            var currentUrl = window.location.pathname.toLowerCase();
+
+            //window.loadScript = function (element, scriptSrc) {
+            //    var scriptElement = document.createElement('script');
+            //    scriptElement.src = scriptSrc;
+
+            //    element.appendChild(scriptElement);
+            //}
+
+
+            function cargarCSS(urls) {
+                urls.forEach(function (url) {
+                    var link = document.createElement('link');
+                    link.rel = 'stylesheet';
+                    link.href = url;
+                    document.head.appendChild(link);
+                });
+            }
+
+
+            //var scriptElement = document.createElement('script');
+            //scriptElement.src = '_content/OPS.Multiplataforma/js/jquery-3.6.4.js';
+
+            //var headElement = document.getElementsByTagName('head')[0];
+            //alert(headElement);
+            //headElement.appendChild(scriptElement);
+
+            //var scriptElement1 = document.createElement('script');
+            //scriptElement1.src = '_content/OPS.Multiplataforma/js/Principal.js';
+
+            //var headElement1 = document.getElementsByTagName('head')[0];
+            //headElement1.appendChild(scriptElement1);
+
+
+            //var scriptElement2 = document.createElement('script');
+            //scriptElement2.src = '_content/OPS.Multiplataforma/js/Algoritmo.js';
+
+            //var headElement2 = document.getElementsByTagName('head')[0];
+            //headElement2.appendChild(scriptElement2);
+
+
+            //var scriptElement3 = document.createElement('script');
+            //scriptElement3.src = '_framework/blazor.webview.js';
+
+            //var headElement3 = document.getElementsByTagName('head')[0];
+            //headElement3.appendChild(scriptElement3);
+
+            if (!currentUrl.includes("graficaalgoritmo")) {
+
+                var script1 = document.createElement('script');
+                script1.src = '_content/OPS.Multiplataforma/js/jquery-3.6.4.js';
+                document.head.appendChild(script1);
+                //var script2 = document.createElement('script');
+                //script2.src = '_content/OPS.Multiplataforma/js/Algoritmo.js';
+                //document.head.appendChild(script2);
+                var script3 = document.createElement('script');
+                script3.src = '_content/OPS.Multiplataforma/js/Principal.js';
+                document.head.appendChild(script3);
+
+
+
+                //var script4 = document.createElement('script');
+                //script4.src = '_framework/blazor.webview.js';
+                //document.head.appendChild(script4);
+
+            } else if (currentUrl.includes("graficaalgoritmo")) {
+
+
+                //alert("ok");
+                //alert(currentUrl);
+                //alert("ok2");
+
+                cargarCSS(['_content/OPS.Multiplataforma/css/reset.css', '_content/OPS.Multiplataforma/css/ap-image-zoom.css']);
+
+
+
+
+
+
+
+                //var script4 = document.createElement('script');
+                //script4.src = '_framework/blazor.webview.js';
+                //document.head.appendChild(script4);
+
+
+                var script6 = document.createElement('script');
+                script6.src = '_content/OPS.Multiplataforma/js/hammer.min.js';
+                document.head.appendChild(script6);
+
+                var script1 = document.createElement('script');
+                script1.src = '_content/OPS.Multiplataforma/js/1.11.3/jquery.min.js';
+                document.head.appendChild(script1);
+
+                //var script3 = document.createElement('script');
+                //script3.src = '_content/OPS.Multiplataforma/js/Principal.js';
+                //document.head.appendChild(script3);
+
+                //var script2 = document.createElement('script');
+                //script2.src = '_content/OPS.Multiplataforma/js/Algoritmo.js';
+                //document.head.appendChild(script2);
+
+
+                var script7 = document.createElement('script');
+                script7.src = '_content/OPS.Multiplataforma/js/ap-image-zoom.js';
+                document.head.appendChild(script7);
+
+                var script5 = document.createElement('script');
+                script5.src = '_content/OPS.Multiplataforma/js/jquery.mousewheel.min.js';
+                document.head.appendChild(script5);
+
+
+            } else {
+                var scriptDefault = document.createElement('script');
+                scriptDefault.src = 'js/archivo-default.js';
+                document.head.appendChild(scriptDefault);
+            }
+        }, 1000);
+
+    </script>-->
+    <!--<script src="_content/OPS.Multiplataforma/js/jquery-3.6.4.js"></script>
+    <script src="_content/OPS.Multiplataforma/js/Algoritmo.js"></script>
+    <script src="_content/OPS.Multiplataforma/js/Principal.js"></script>
+    <script src="_framework/blazor.webview.js" autostart="false"></script>-->
+    <script src="_content/OPS.Multiplataforma/js/1.11.3/jquery.min.js"></script>
+    <script src="_content/OPS.Multiplataforma/js/Algoritmo.js"></script>
+    <script src="_content/OPS.Multiplataforma/js/Idioma.js"></script>
+    <script src="_content/OPS.Multiplataforma/js/Principal.js"></script>
+    <script src="_content/OPS.Multiplataforma/js/jquery.mousewheel.min.js"></script>
+    <script src="_content/OPS.Multiplataforma/js/hammer.min.js"></script>
+    <script src="_content/OPS.Multiplataforma/js/ap-image-zoom.js"></script>
+    <script src='/dist/sql-wasm.js'></script>
+    <script src="_framework/blazor.webview.js" autostart="false"></script>
+</body>
+
+</html>

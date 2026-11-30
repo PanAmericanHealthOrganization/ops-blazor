@@ -1,0 +1,214 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Razor">
+
+	<PropertyGroup>
+		<TargetFrameworks>net8.0-maccatalyst;net8.0-ios;net8.0-android34.0</TargetFrameworks>
+		<!-- Uncomment to also build the tizen app. You will need to install tizen by following this: https://github.com/Samsung/Tizen.NET -->
+		<!-- <TargetFrameworks>$(TargetFrameworks);net7.0-tizen</TargetFrameworks> -->
+		<OutputType>Exe</OutputType>
+		<RootNamespace>OPS_Blazor</RootNamespace>
+		<UseMaui>true</UseMaui>
+		<SingleProject>true</SingleProject>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<EnableDefaultCssItems>false</EnableDefaultCssItems>
+
+		<!-- Display name -->
+		<ApplicationTitle>OPS</ApplicationTitle>
+
+		<!-- App Identifier -->
+		<ApplicationId>co.tactoapps.opsweb</ApplicationId>
+		<ApplicationIdGuid>9C45755C-53B4-4F99-ABAA-58E499AE250D</ApplicationIdGuid>
+
+		<!-- Versions -->
+		<ApplicationDisplayVersion>1.4</ApplicationDisplayVersion>
+		<ApplicationVersion>1</ApplicationVersion>
+
+		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">15.2</SupportedOSPlatformVersion>
+		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'maccatalyst'">13.1</SupportedOSPlatformVersion>
+		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">21.0</SupportedOSPlatformVersion>
+		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">10.0.17763.0</SupportedOSPlatformVersion>
+		<TargetPlatformMinVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">10.0.17763.0</TargetPlatformMinVersion>
+		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'tizen'">4.0</SupportedOSPlatformVersion>
+		<ReleaseVersion>1</ReleaseVersion>
+
+	</PropertyGroup>
+
+	<PropertyGroup>
+		<TargetFrameworks Condition="$([MSBuild]::IsOSPlatform('windows'))">$(TargetFrameworks);net8.0-windows10.0.26100.0</TargetFrameworks>
+		<PackageIcon>icono.png</PackageIcon>
+		<GenerateAppInstallerFile>True</GenerateAppInstallerFile>
+		<AppxPackageSigningEnabled>False</AppxPackageSigningEnabled>
+		<PackageCertificateThumbprint>CB89006B072879B08CA6976D230CBDFA88B3555B</PackageCertificateThumbprint>
+		<AppxPackageSigningTimestampDigestAlgorithm>SHA512</AppxPackageSigningTimestampDigestAlgorithm>
+		<GenerateTestArtifacts>True</GenerateTestArtifacts>
+		<AppInstallerUri>https://ops.tactomotion.com</AppInstallerUri>
+		<HoursBetweenUpdateChecks>0</HoursBetweenUpdateChecks>
+		<AppxAutoIncrementPackageRevision>True</AppxAutoIncrementPackageRevision>
+		<AppxSymbolPackageEnabled>False</AppxSymbolPackageEnabled>
+		<DefaultLanguage>es-co</DefaultLanguage>
+	</PropertyGroup>
+
+	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Debug|net8.0-android|AnyCPU'">
+		<ApplicationId>co.tactoapps.opsweb</ApplicationId>
+	</PropertyGroup>
+
+	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Release|net8.0-android|AnyCPU'">
+		<ApplicationId>co.tactoapps.opsweb</ApplicationId>
+		<AndroidPackageFormat>apk</AndroidPackageFormat>
+	</PropertyGroup>
+
+	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Debug|net8.0-ios|AnyCPU'">
+		<ApplicationId>co.tactoapps.opsweb</ApplicationId>
+		<CreatePackage>false</CreatePackage>
+		<BuildIpa>False</BuildIpa>
+		<IpaIncludeArtwork>true</IpaIncludeArtwork>
+		<IpaPackageName>OPS</IpaPackageName>
+		<CodesignProvision>OPS</CodesignProvision>
+		<CodesignKey>Apple Development: Benjamin Osorio (VC67PJZP2G)</CodesignKey>
+		<CFBundleIconFiles>icono.png</CFBundleIconFiles>
+	</PropertyGroup>
+
+	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Release|net8.0-ios|AnyCPU'">
+		<ApplicationId>co.tactoapps.opsweb</ApplicationId>
+		<CreatePackage>false</CreatePackage>
+		<CodesignProvision>OPS IOS</CodesignProvision>
+		<CodesignKey>iPhone Distribution: Benjamin Osorio (E475ENK8D3)</CodesignKey>
+		<BuildIpa>False</BuildIpa>
+		<IpaPackageName>OPS</IpaPackageName>
+		<CFBundleIconFiles>icono.png</CFBundleIconFiles>
+	</PropertyGroup>
+
+	<PropertyGroup Condition="'$(Configuration)|net7.0-maccatalyst;net8.0-ios|$(Platform)'=='Debug|net8.0-maccatalyst|AnyCPU'">
+		<ApplicationId>co.tactoapps.opsweb</ApplicationId>
+		<CreatePackage>true</CreatePackage>
+		<CodesignKey>Developer ID Application: Benjamin Osorio (E475ENK8D3)</CodesignKey>
+		<PackageSigningKey>3rd Party Mac Developer Installer</PackageSigningKey>
+		<IncludePackageForMac>true</IncludePackageForMac>
+		<PackageAsTool>true</PackageAsTool>
+		<PackageId>co.tactoapps.opsweb</PackageId>
+		<PackageVersion>1.0.0</PackageVersion>
+		<PackageOutputPath>bin/$(Configuration)/$(TargetFramework)/pkg</PackageOutputPath>
+		<PackageAuthor>Tacto Motion</PackageAuthor>
+		<EnablePackageSigning>true</EnablePackageSigning>
+		<CodesignProvision>OPS Perfil</CodesignProvision>
+		<MtouchLink>Full</MtouchLink>
+	</PropertyGroup>
+
+	<PropertyGroup Condition="'$(Configuration)|net7.0-maccatalyst;net8.0-ios|$(Platform)'=='Release|net8.0-maccatalyst|AnyCPU'">
+		<ApplicationId>co.tactoapps.opsweb</ApplicationId>
+		<CreatePackage>true</CreatePackage>
+		<CodesignProvision>OPS Perfil</CodesignProvision>
+		<CodesignKey>Developer ID Application: Benjamin Osorio (E475ENK8D3)</CodesignKey>
+		<PackageSigningKey>Developer ID Installer: Benjamin Osorio (E475ENK8D3)</PackageSigningKey>
+		<EnablePackageSigning>true</EnablePackageSigning>
+		<EnableCodeSigning>True</EnableCodeSigning>
+		<MtouchLink>None</MtouchLink>
+	</PropertyGroup>
+
+	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Debug|net8.0-tizen6.5|AnyCPU'">
+		<ApplicationId>co.tactoapps.opsweb</ApplicationId>
+	</PropertyGroup>
+
+	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Release|net8.0-tizen6.5|AnyCPU'">
+		<ApplicationId>co.tactoapps.opsweb</ApplicationId>
+	</PropertyGroup>
+
+	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Debug|net8.0-windows10.0.20348.0|AnyCPU'">
+		<ApplicationId>co.tactoapps.opsweb</ApplicationId>
+	</PropertyGroup>
+
+	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Release|net8.0-windows10.0.20348.0|AnyCPU'">
+		<ApplicationId>co.tactoapps.opsweb</ApplicationId>
+	</PropertyGroup>
+
+	<PropertyGroup Condition="'$(TargetFramework)'=='net8.0-ios'">
+		<RuntimeIdentifier>ios-arm64</RuntimeIdentifier>
+		<CodesignKey>Apple Development: Created via API (7MTL79U298)</CodesignKey>
+		<CodesignProvision>VS: WildCard Development</CodesignProvision>
+		<ProvisioningType>automatic</ProvisioningType>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<!-- App Icon -->
+		<MauiIcon Include="Resources\AppIcon\appicon.svg" ForegroundFile="Resources\AppIcon\appiconfg.svg" Color="White" />
+
+		<!-- Splash Screen -->
+		<MauiSplashScreen Include="Resources\Splash\splash.svg" Color="White" BaseSize="128,128" />
+
+		<!-- Images -->
+		<MauiImage Include="Resources\Images\*" />
+		<MauiImage Update="Resources\Images\dotnet_bot.svg" BaseSize="168,208" />
+
+		<!-- Custom Fonts -->
+		<MauiFont Include="Resources\Fonts\*" />
+
+		<!-- Raw Assets (also remove the "Resources\Raw" prefix) -->
+		<MauiAsset Include="Resources\Raw\**" LogicalName="%(RecursiveDir)%(Filename)%(Extension)" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<AndroidResource Remove="wwwroot\css\**" />
+		<AndroidResource Remove="wwwroot\images\**" />
+		<Compile Remove="wwwroot\css\**" />
+		<Compile Remove="wwwroot\images\**" />
+		<Content Remove="wwwroot\css\**" />
+		<Content Remove="wwwroot\images\**" />
+		<EmbeddedResource Remove="wwwroot\css\**" />
+		<EmbeddedResource Remove="wwwroot\images\**" />
+		<None Remove="wwwroot\css\**" />
+		<None Remove="wwwroot\images\**" />
+		<None Remove="Platforms\iOS\icono.png" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<Content Remove="wwwroot\dist\database1.sqlite" />
+		<Content Remove="wwwroot\favicon.ico" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<None Remove="Platforms\iOS\Entitlements.plist" />
+		<None Remove="Resources\Images\baner.png" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Acr.UserDialogs" Version="8.0.1" />
+		<PackageReference Include="Microsoft.Maui.Controls" Version="$(MauiVersion)" />
+		<PackageReference Include="Microsoft.Maui.Controls.Compatibility" Version="$(MauiVersion)" />
+		<PackageReference Include="Microsoft.AspNetCore.Components.WebView.Maui" Version="$(MauiVersion)" />
+		
+		<PackageReference Include="Microsoft.AspNetCore.Components" Version="8.0.11" />
+		<PackageReference Include="Microsoft.Extensions.FileProviders.Abstractions" Version="8.0.0" />
+		<PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="8.0.2" />
+		<PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="8.0.0" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\Libreria\Libreria.csproj" />
+		<ProjectReference Include="..\OPS.Multiplataforma\OPS.Multiplataforma.csproj" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<None Update="icono.png">
+			<Pack>True</Pack>
+			<PackagePath>\</PackagePath>
+		</None>
+	</ItemGroup>
+	<ItemGroup>
+		<Content Include="Platforms\iOS\icono.png" />
+	</ItemGroup>
+	<PropertyGroup Condition="$(TargetFramework.Contains('-android')) and '$(Configuration)' == 'Release'">
+		<AndroidKeyStore>True</AndroidKeyStore>
+		<AndroidSigningKeyStore>key.keystore</AndroidSigningKeyStore>
+		<AndroidSigningStorePass>123456</AndroidSigningStorePass>
+		<AndroidSigningKeyAlias>OPSAlias</AndroidSigningKeyAlias>
+		<AndroidSigningKeyPass>123456</AndroidSigningKeyPass>
+	</PropertyGroup>
+	<PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+		<WarningLevel>4</WarningLevel>
+		<DocumentationFile>bin\Debug\net8.0-android\OPS Blazor.xml</DocumentationFile>
+	</PropertyGroup>
+	<PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+		<DocumentationFile>bin\Release\net8.0-android\OPS Blazor.xml</DocumentationFile>
+		<DebugSymbols>true</DebugSymbols>
+		<WarningLevel>4</WarningLevel>
+	</PropertyGroup>
+</Project>

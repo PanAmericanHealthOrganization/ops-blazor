@@ -1,0 +1,35 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>OPS_Web</RootNamespace>
+    <UserSecretsId>d0b877c1-7b52-4208-ba3d-e1265b0ab3ac</UserSecretsId>
+    <DockerDefaultTargetOS>Windows</DockerDefaultTargetOS>
+	  <AspNetCoreHostingModel>OutOfProcess</AspNetCoreHostingModel>
+	  <AspNetCoreEnvironment>Development</AspNetCoreEnvironment>
+	  <ReleaseVersion>1</ReleaseVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="wwwroot\**" />
+    <Content Remove="wwwroot\**" />
+    <EmbeddedResource Remove="wwwroot\**" />
+    <None Remove="wwwroot\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.VisualStudio.Azure.Containers.Tools.Targets" Version="1.19.5" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\OPS.Controladores\OPS.Controladores.csproj" />
+    <ProjectReference Include="..\OPS.Multiplataforma\OPS.Multiplataforma.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Componente\" />
+  </ItemGroup>
+
+</Project>

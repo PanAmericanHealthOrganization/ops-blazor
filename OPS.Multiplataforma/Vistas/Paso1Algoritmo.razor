@@ -1,0 +1,81 @@
+﻿
+<div class="grisFondo">
+
+
+    <div class="row height d-flex justify-content-center align-items-center">
+        <div class="col-2" style="text-align:right; padding-right: 0px;">
+            <button type="button" id="ButtonAtras" class="btn btn-default btn-square rounded " style="width: 50px; background-color:white; border:1px solid #cccccc;">◄</button>
+        </div>
+        <div class="col-8">
+
+            <div class="search mx-3 my-3">
+                <p class="text-center" id="BanerTitulo">
+                </p>
+            </div>
+
+        </div>
+        <div class="col-2 " style="text-align:left; padding-left: 0px;">
+            <button type="button" id="ButtonGraficaAlgoritmo" class="btn btn-default btn-square rounded " style="width: 50px; background-color:white; border:1px solid #cccccc;"><img src="_content/OPS.Multiplataforma/images/compartido.png" style="width : 30px;" /></button>
+        </div>
+
+        <div class="col-12 barraAzulMasOscuro">
+
+            <div class="search mx-3 my-3">
+                <p class="text-center" id="BanerAzul">
+                </p>
+            </div>
+
+        </div>
+
+        <div class=" row col-12  overflow-auto grisFondo">
+            
+            <div class="col-12 pt-3">
+                <p class="p-1 translatable" data-translation-html-key="titulo_declaraciones">Please confirm or deny the following statements:</p>
+            </div>
+
+            <div class="col-12" >
+                <div class="card border-dark bg-white" style="border-radius: 15px;">
+                    <div class="card-body p-3 text-dark" id="BanerBlanco">
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="col-6 py-3 pr-10" style="text-align:right;">
+                <button type="button" id="ButtonNO" class=" btn btn-default btn-square d-flex align-items-center" style="background-color:white; border:1px solid #cccccc; border-radius: 15px;">
+                    <span class="bg-danger rounded-circle w20"></span>
+                    <div class="d-flex align-items-center justify-content-center flex-grow-1">
+                        <h2 class="m-0 translatable" data-translation-html-key="titulo_no">NO</h2>
+                    </div>
+                </button>
+            </div>
+            <div class="col-6 py-3 pl-10" style="text-align:left;">
+                <button type="button" id="ButtonSI" class=" btn btn-default btn-square d-flex align-items-center" style="background-color:white; border:1px solid #cccccc; border-radius: 15px;">
+                    <span class="bg-success rounded-circle w20"></span>
+                    <div class="d-flex align-items-center justify-content-center flex-grow-1">
+                        <h2 class="m-0 translatable" data-translation-html-key="titulo_si">YES</h2>
+                    </div>
+                </button>
+            </div>
+
+            <div class="col-12 py-3 pl-10 oculto" style="text-align:left;" id="Panel_NoSabe">
+                <button type="button" id="ButtonNOSABE" class=" btn btn-default btn-square d-flex align-items-center" style="background-color:white; border:1px solid #cccccc; border-radius: 15px;">
+                    <span class="bg-success rounded-circle w20" style="background-color: #edd831 !important;"></span>
+                    <div class="d-flex align-items-center justify-content-center flex-grow-1 flex-column">
+                        <h2 class="m-0 translatable" data-translation-html-key="titulo_nosabe">I DON'T KNOW</h2>
+                        <p class="m-0 translatable" data-translation-html-key="titulo_nosabe_descripcion">Or there is no sufficient evidence</p>
+                    </div>
+                </button>
+            </div>
+
+            <div class="col-12 pt-3 translatable" data-translation-html-key="titulo_Quoted">
+                Quoted references in this statement:
+            </div>
+            <div id="BotonesVerdes">
+
+            </div>
+            <div id="PanelRecorridoAnterior">
+            </div>
+        </div>
+    </div>
+</div>

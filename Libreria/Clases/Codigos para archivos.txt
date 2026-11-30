@@ -1,0 +1,182 @@
+﻿listar archivos y carpetas y todo para dentro
+
+    private List<string> ListFilesAndFolders(string directoryPath)
+    {
+        List<string> fileList = new List<string>();
+
+        // Obtener archivos en el directorio actual
+        string[] files = Directory.GetFiles(directoryPath);
+        fileList.AddRange(files);
+
+        // Obtener carpetas en el directorio actual
+        string[] folders = Directory.GetDirectories(directoryPath);
+
+        foreach (string folder in folders)
+        {
+            // Llamar recursivamente para obtener los archivos y carpetas dentro de las subcarpetas
+            List<string> subFilesAndFolders = ListFilesAndFolders(folder);
+            fileList.AddRange(subFilesAndFolders);
+        }
+
+        // Agregar archivos y carpetas a la lista
+        fileList.AddRange(folders);
+
+        return fileList;
+    }
+
+
+    public void ObtenerRutaWwwRoot()
+    {
+        string rutaRaiz = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
+        string rutaApp = Path.Combine(rutaRaiz, "OPSBlazor");
+        string rutaArchivos = Path.Combine(rutaApp, "files");
+
+        if (Directory.Exists(rutaRaiz))
+        {
+            var archivos = Directory.GetFiles(rutaRaiz);
+
+            foreach (var archivo in archivos)
+            {
+                Console.WriteLine(archivo);
+            }
+        }
+    }
+
+
+    
+    private List<string> ListFilesAndFolders2(IServiceProvider serviceProvider, string directoryPath = "")
+    {
+        // Obtén una referencia al proveedor de archivos para el directorio wwwroot
+        var fileProvider = serviceProvider.GetRequiredService<IFileProvider>();
+        var wwwrootDirectory = fileProvider.GetDirectoryContents("wwwroot");
+
+        // Verificar si el directorio wwwroot existe
+        if (wwwrootDirectory.Exists)
+        {
+            // Obtener la lista de archivos y carpetas en wwwroot
+            foreach (var fileInfo in wwwrootDirectory)
+            {
+                if (fileInfo.IsDirectory)
+                {
+                    Console.WriteLine($"Carpeta: {fileInfo.Name}");
+                }
+                else
+                {
+                    Console.WriteLine($"Archivo: {fileInfo.Name}");
+                }
+            }
+        }
+        else
+        {
+            Console.WriteLine("El directorio wwwroot no existe.");
+        }
+
+        List<string> fileList = new List<string>();
+
+        try
+        {
+            // Obtener la lista de archivos y carpetas en el directorio
+            var contents = fileProvider.GetDirectoryContents(directoryPath);
+
+            foreach (var content in contents)
+            {
+                if (content.IsDirectory)
+                {
+                    // Llamar recursivamente para obtener los archivos y carpetas dentro de la carpeta
+                    List<string> subFilesAndFolders = ListFilesAndFolders2(serviceProvider, Path.Combine(directoryPath, content.Name));
+                    fileList.AddRange(subFilesAndFolders);
+                }
+                else
+                {
+                    // Agregar archivo a la lista
+                    fileList.Add(content.Name);
+                }
+            }
+        }
+        catch (Exception ex)
+        {
+            // Manejar cualquier excepción que pueda ocurrir al acceder a los archivos en wwwroot
+            Console.WriteLine("Error al acceder a los archivos en wwwroot: " + ex.Message);
+        }
+
+        return fileList;
+    }
+
+
+-----------------------------------------------------------------------------------------------
+
+Cargar archivo dentro de recursos incrustados
+
+    private async void LoadData(string filename)
+    {
+        try
+        {
+            var assembly = Assembly.GetExecutingAssembly();
+            //From the assembly where this code lives!
+            var rut1 = this.GetType().Assembly.GetManifestResourceNames();
+
+            //or from the entry point to the application - there is a difference!
+            var rut2 = Assembly.GetExecutingAssembly().GetManifestResourceNames();
+            var stream = assembly.GetManifestResourceStream($"OPS.wwwroot.dist.database1.sqlite");
+
+            using (StreamReader reader = new StreamReader(stream))
+            {
+                string fileContent = await reader.ReadToEndAsync();
+                Console.WriteLine(fileContent);
+            }
+        }
+        catch (Exception ex)
+        {
+            // Handle exceptions here
+        }
+    }
+
+
+
+    
+    public static void WriteFile(string resourceName, string outputPath)
+    {
+        Assembly assembly = Assembly.GetExecutingAssembly();
+        string fullResourceName = GetFullResourceName(assembly, resourceName);
+
+        using (Stream resourceStream = assembly.GetManifestResourceStream(fullResourceName))
+        {
+            if (resourceStream != null)
+            {
+                using (FileStream fileStream = File.Create(outputPath))
+                {
+                    resourceStream.CopyTo(fileStream);
+                }
+            }
+            else
+            {
+                throw new Exception($"Resource '{resourceName}' not found.");
+            }
+        }
+    }
+
+    private static string GetFullResourceName(Assembly assembly, string resourceName)
+    {
+        string[] resourceNames = assembly.GetManifestResourceNames();
+
+        foreach (string fullResourceName in resourceNames)
+        {
+            if (fullResourceName.EndsWith(resourceName))
+            {
+                return fullResourceName;
+            }
+        }
+
+        throw new Exception($"Resource '{resourceName}' not found.");
+    }
+
+    private string GetHtmlWithJavaScript()
+    {
+        var assembly = Assembly.GetExecutingAssembly();
+        var stream = assembly.GetManifestResourceStream($"OPS.wwwroot.dist.database1.sqlite");
+
+        using (StreamReader reader = new StreamReader(stream))
+        {
+            return reader.ReadToEnd();
+        }
+    }
